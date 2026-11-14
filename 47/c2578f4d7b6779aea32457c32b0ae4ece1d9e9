@@ -1,0 +1,19 @@
+docs/DESIGN.md
+  s_3e96c24b4bef03::t_7ec8a35eea14d2 3,33,75-84,108-110,128,168,215-216,218-220,223-232,234
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "47c2578f4d7b6779aea32457c32b0ae4ece1d9e9",
+  "prompts": {},
+  "sessions": {
+    "s_3e96c24b4bef03": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f8de7817-07c5-4ff6-a528-2cbacef569e7",
+        "model": "unknown"
+      },
+      "human_author": "Sujit Gangadharan <gsujit@gmail.com>"
+    }
+  }
+}
