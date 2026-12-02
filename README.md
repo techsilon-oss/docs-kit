@@ -4,11 +4,10 @@ docs-kit gives every repo the same `docs/` layout, a check that keeps it, and a 
 
 ## What you get
 
-- **Every doc has one place.** The front door, `docs/README.md`, lists one folder per subject, and each folder has a map.
+- **Every doc has one place.** The front door, `docs/README.md`, lists one folder per subject, and each folder has a map. How-tos name the role they are for, and the front door lists them by role.
 - **A test fails when a doc is in the wrong place**, when a folder has no map, or when a file another tool reads is missing.
 - **You move a doc and nothing breaks.** `docs-kit move` rewrites every link and every path to it: in other docs, scripts, config, CI workflows and agent instructions. It never edits a file that must not change, such as an applied migration.
 - **Generated docs land in one known place.** A report script asks `docs-kit snapshot path` where to write, gets a dated name, and archives the older copies with `docs-kit snapshot archive`, in any language.
-- **Readers find the steps for their own role.** How-tos name who they are for, and the front door lists them by role.
 - **Notes and how-tos do not get lost in chats.** In Claude Code, `/docs-kit-pin` saves a discussion or a set of steps to its place, with `.docx` and `.pdf` copies if you ask.
 
 ## Quick start
@@ -63,6 +62,18 @@ In Claude Code, install the plugin once, then run `/docs-kit-init` in any repo:
 | `/docs-kit-pin` | Claude Code: saves a discussion as a dated note, or steps as a how-to | [DESIGN §6.4](docs/DESIGN.md#64-pins-and-how-tos--docs-kit-pin-skill) |
 | `/docs-kit-help` | Claude Code: answers a question from the docs of the version you have | [FAQ](docs/FAQ.md) |
 
+## The kit family
+
+These kits work alone. Each one solves one problem. [govkit](https://github.com/techsilon-oss/govkit) connects them when you use it.
+
+| Kit | What you get | Use it alone | With govkit |
+|---|---|---|---|
+| [govkit](https://github.com/techsilon-oss/govkit) | Guardrails for a repo: a protected branch flow, a doc-sync check, a status report, a decision register, and session rules for Claude Code. | Yes. | It is the hub. |
+| [release-gate-kit](https://github.com/techsilon-oss/release-gate-kit) | Your CI checks, run on your own machine when GitHub Actions can't run. It can post the result on the pull request. | Yes. Copy two files. | govkit installs a copy as its release-gate module. |
+| [docs-kit](https://github.com/techsilon-oss/docs-kit) | One place for every doc. A test fails when a doc is in the wrong place. Moving a doc fixes every link to it. | Yes. | govkit finds `docs-kit.json`. `/govkit-doctor` reports whether docs-kit is installed, and its version. `/govkit-session` lists the waiting pins and the how-tos due for review. |
+| [qa-kit](https://github.com/techsilon-oss/qa-kit) | A record for each feature and its test cases. A check fails when the code, the record and the tests disagree. Pre-release. | Yes. | Not connected yet ([govkit#65](https://github.com/techsilon-oss/govkit/issues/65)). |
+| [gh-runner-kit](https://github.com/techsilon-oss/gh-runner-kit) | GitHub Actions jobs on your own machines. A job moves to a GitHub-hosted runner when yours are off. | Yes. | Not connected. It works with any private repo in a GitHub organization. |
+
 ## Docs
 
 - [Front door](docs/README.md): every doc, by subject.
@@ -75,7 +86,7 @@ In Claude Code, install the plugin once, then run `/docs-kit-init` in any repo:
 
 Run the tests with `npm test`. Work on a branch, open a pull request into `dev`, and sign off every commit (`git commit -s`). See [CONTRIBUTING](https://github.com/techsilon-oss/.github/blob/main/CONTRIBUTING.md), [CLAUDE.md](CLAUDE.md) and the [CHANGELOG](CHANGELOG.md).
 
-docs-kit stands alone. [govkit](https://github.com/techsilon-oss/govkit) can use it through an optional module; docs-kit never depends on govkit. It follows the [techsilon-oss kit standard](https://github.com/techsilon-oss/.github/blob/main/KIT-STANDARD.md).
+docs-kit follows the [techsilon-oss kit standard](https://github.com/techsilon-oss/.github/blob/main/KIT-STANDARD.md).
 
 ## License
 
