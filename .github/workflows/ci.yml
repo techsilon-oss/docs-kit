@@ -34,6 +34,27 @@ jobs:
           npx -y @anthropic-ai/claude-code@2.1.312 plugin validate .
           npx -y @anthropic-ai/claude-code@2.1.312 plugin validate .claude-plugin/marketplace.json
 
+  # The newer supported Node LTS lines (KIT-STANDARD.md, "Runtimes and dependencies"). A separate
+  # job, so the required check "Validate and test" keeps its name; it runs on the minimum, Node 22.
+  newer-node:
+    name: Tests on Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [24, 26]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Syntax-check every script
+        run: find . -name '*.mjs' -not -path './.git/*' -not -path './node_modules/*' -print0 | xargs -0 -n1 node --check
+
+      - name: Tests
+        run: npm test
+
   dco:
     uses: techsilon-oss/.github/.github/workflows/dco.yml@main
 
